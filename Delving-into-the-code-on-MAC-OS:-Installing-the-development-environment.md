@@ -36,6 +36,24 @@ I followed these steps in order to get a local copy of eried/portapack-mayhem re
 
 `docker run -it -v ${PWD}:/havoc portapackccache`
 
-In my case it took about 25 minutes. At the end you should get 
+In my case it took about 25 minutes. At the end, after even more tons of verbosities and warnings you should get something like this:
 
-20:51
+`Scanning dependencies of target hackrf_usb_dfu.elf`
+`[100%] Linking C executable hackrf_usb_dfu.elf`
+`[100%] Built target hackrf_usb_dfu.elf`
+`Scanning dependencies of target hackrf_usb_dfu.bin`
+`[100%] Built target hackrf_usb_dfu.bin`
+`Scanning dependencies of target hackrf_usb.dfu`
+`dfu-suffix (dfu-util) 0.8`
+
+`Copyright 2011-2012 Stefan Schmidt, 2013-2014 Tormod Volden`
+`This program is Free Software and has ABSOLUTELY NO WARRANTY`
+`Please report bugs to dfu-util@lists.gnumonks.org`
+
+`Suffix successfully added to file`
+`[100%] Built target hackrf_usb.dfu`
+`Scanning dependencies of target firmware`
+`[100%] Generating portapack-h1_h2-mayhem.bin`
+`[100%] Built target firmware`
+
+
