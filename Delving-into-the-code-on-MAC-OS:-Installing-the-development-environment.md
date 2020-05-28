@@ -32,7 +32,7 @@ I followed these steps in order to get a local copy of eried/portapack-mayhem re
 `Successfully built f6387073737a`
 `Successfully tagged portapackccache:latest`
 
-### TO COMPILE: 
+### TO COMPILE
 
 `docker run -it -v ${PWD}:/havoc portapackccache`
 
