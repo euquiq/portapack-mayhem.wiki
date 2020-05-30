@@ -10,6 +10,7 @@ The portapack application software, can be found at `/firmware/application`
 The portapack <--> HackRF interface functions are located in `/firmware/baseband`
 
 User interface: `/firmware/application/ui`
+
 Apps (options in each menu): `/firmware/application/apps`
 
 
