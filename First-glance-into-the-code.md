@@ -6,6 +6,7 @@ The **portapack**, including the **chaos** / **mayhem** additions can be found a
 ## Portapack / Chaos - Mayhem code
 
 The portapack application software, can be found at `/firmware/application`
+
 The portapack <--> HackRF interface functions are located in `/firmware/baseband`
 
 User interface: `/firmware/application/ui`
