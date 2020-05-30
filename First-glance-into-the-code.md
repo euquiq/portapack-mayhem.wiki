@@ -1,4 +1,4 @@
-_Note: This is a first inspection (by someone which is NOT familiar with HackRF's processor and other ICs) which can be erroneous, and please if so, feel free to add and correct into the following text._
+_Note: This is a neofite inspection (by someone which is NOT familiar with HackRF's processor and other ICs) which can be erroneous, and please if so, feel free to add and correct into the following text._
 
 The **original HackRF** code can be found at `/hackrf`
 The **portapack**, including the **chaos** / **mayhem** additions can be found at path `/firmware`
