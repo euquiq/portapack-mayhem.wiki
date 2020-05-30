@@ -16,6 +16,5 @@ Apps (options in each menu): `/firmware/application/apps`
 
 There is an underlying framework, the CHIBIOS/RT, which is located at /firmware/chibios for the abstract functionality, and /firmware/chibios-portapack for the specific portapack board hardware drivers and configurations.
 
-`/firmware/chibios`
-`/firmware/chibios-portapack`
+`/firmware/chibios` and `/firmware/chibios-portapack`
 
