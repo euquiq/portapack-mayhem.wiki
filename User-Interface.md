@@ -1,6 +1,6 @@
 # Menues and Widgets
 
-**All menues** (excluding the OPTIONS menu) and pop-up boxes (yes/no, yes/cancel, ok) are defined in `/firmware/application/ui_navigation.cpp`
+**All menues** (excluding the OPTIONS menu) and **pop-up boxes** (yes/no, yes/cancel, ok) are defined in `/firmware/application/ui_navigation.cpp`
 
 The **Options menu** is actually an "app" defined at `/firmware/application/apps/ui_settings.cpp`
 
