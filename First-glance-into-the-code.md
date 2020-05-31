@@ -4,7 +4,7 @@ _Note: This is a neofite inspection (by someone which is NOT familiar with HackR
 The **original HackRF** code can be found at `/hackrf`
 
 ## Portapack (including Chaos - Mayhem extensions) code
-The rest of the code, including the **portapack**, including the **chaos** / **mayhem** additions can be found at path `/firmware`
+The rest of the code, including the **portapack** and **chaos** / **mayhem** additions can be found at path `/firmware`
 
 The portapack <--> HackRF interface functions are located in `/firmware/baseband`
 
