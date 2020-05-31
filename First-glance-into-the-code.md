@@ -9,11 +9,19 @@ The portapack application software, can be found at `/firmware/application`
 
 The portapack <--> HackRF interface functions are located in `/firmware/baseband`
 
+There is an underlying OS framework, the **CHIBIOS/RT**, which is located at `/firmware/chibios` for the abstract functionality, and `/firmware/chibios-portapack` for the specific portapack board hardware drivers and configurations.
+
+## /firmware/application
+
 User interface: `/firmware/application/ui`
 
 Apps (options in each menu): `/firmware/application/apps`
 
+IC / hardware components interface: `/firmware/application/hw`
 
-There is an underlying OS framework, the CHIBIOS/RT, which is located at `/firmware/chibios` for the abstract functionality, and `/firmware/chibios-portapack` for the specific portapack board hardware drivers and configurations.
+
+
+
+
 
 
