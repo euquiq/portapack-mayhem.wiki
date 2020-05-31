@@ -1,4 +1,4 @@
-# User Menues
+# Menues and Widgets
 
 **All menues** (excluding the OPTIONS menu) are defined in `/firmware/application/ui_navigation.cpp`
 
