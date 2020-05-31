@@ -20,9 +20,7 @@ Apps (options in each menu): `/firmware/application/apps`
 
 IC / hardware components interface: `/firmware/application/hw`
 
-
-
-
+Common protocols functionality: `/firmware/application/protocols`
 
 
 
