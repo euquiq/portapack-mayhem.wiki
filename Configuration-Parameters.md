@@ -13,9 +13,9 @@ Found in original portapack, but only carrying a few configuration variables, it
 In particular, and as an example, the `uint32_t ui_config` variable was created in HAVOC's version for boolean storage options, but now also includes some new options added recently for mayhem firmware:
 
 Bit position / Description
----------------------------
-31 (HAVOC)Splash screen
-30 (HAVOC)Login
-29 (HAVOC)Start in stealth mode
-28 (MAYHEM)Place a back ("..") button in each menu
-27 (MAYHEM)Use speaker output (H1 model accepts a speaker)
+=========================
+* 31 (HAVOC)Splash screen
+* 30 (HAVOC)Login
+* 29 (HAVOC)Start in stealth mode
+* 28 (MAYHEM)Place a back ("..") button in each menu
+* 27 (MAYHEM)Use speaker output (H1 model accepts a speaker)
