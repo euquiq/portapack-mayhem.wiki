@@ -1,11 +1,11 @@
 # MAX2837 Transceiver
-Its **VCO** (Voltage Controlled Oscillator) will maintain lock while inside +/- 40ºC variation from ambient temperature.
+Monitoring MAX2837 temperature is important because **VCO** (Voltage Controlled Oscillator) will maintain lock only while inside +/- 40ºC variation from ambient temperature.
 
-It turns out that our Portapack keeps a history track of this temperature, by means of an On-Chip Digital Temperature Sensor Read-Out inside the MAX2837.
+Our Portapack has a temperature logger, available at **DEBUG->Temperature**, thanks to the On-Chip Digital Temperature Sensor, built inside the MAX2837.
 
-## Temperature digital output
+## MAX2837 Temperature Sensor
 
-The **TEMP_SENSE** register is an ADC output with a precision of **5 bits**.
+This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**.
 
 * `TA = +25ºC  -> 01111`
 * `TA = +85ºC  -> 11101`
