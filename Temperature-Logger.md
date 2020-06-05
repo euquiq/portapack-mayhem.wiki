@@ -53,12 +53,21 @@ The above code follows the max2837 datasheet's **Temperature Sensor Readout Thro
 
 * Finally, turn off the ADC converter by setting address **RX_TOP**, register **ts_adc_trigger** with value 0
 
-## Data Logging
+## Temperature Logging
 The logging code can be found at `/firmware/application/temperature_logger.cpp`.
 
 There is an array **uint8_t samples** dimensioned for 128 temperature values. The sample_interval is set at 5 seconds between each read_sample().
 
 The m0 events dispatcher **handle_rtc_tick** located at `/fimrware/application/event_m0.cpp` taps periodically into the function second_tick(). When the number of seconds defined by **sample_interval** is reached, the temperature is measured and pushed into the **samples** array. 
 
+### Temperature Graph
+The temperature graph widget is defined inside /firmware/application/apps/ui_debug.cpp.
+
+Originally, the temperature graph had the y axis going from 0ºC to 60ºC (which is not aligned with MAX2837 data). Also, when plotting each temperature value, the original sensor value was processed as following:
+
+`return -45 + sensor_value * 5;`
+Considering the returned ADC values by MAX2837, specially on the +25ºC (as the best reference value), we reformulated the calculation into:
+
+`return -35 + sensor_value * 4;` 
 
 
