@@ -3,6 +3,8 @@ Monitoring MAX2837 temperature is important because **VCO** (Voltage Controlled 
 
 Our Portapack has a temperature logger, available at **DEBUG->Temperature**, thanks to the On-Chip Digital Temperature Sensor, built inside the MAX2837.
 
+MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
+
 ## MAX2837 Temperature Sensor
 
 This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**.
