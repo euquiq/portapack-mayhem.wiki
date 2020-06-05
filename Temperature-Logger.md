@@ -75,4 +75,6 @@ Considering the returned ADC values by MAX2837, specially on the +25ºC returnin
 
 `return -35 + sensor_value * 4;` 
 
+On the graph side, we changed the Y axis from 0C to 60C into **-40C to 80C** reflecting the real data range sampled from MAX2837. At plotting time, the y coordinate also had to be compensated upwards.
+
 
