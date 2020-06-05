@@ -43,13 +43,22 @@ The above code follows the max2837 datasheet's **Temperature Sensor Readout Thro
 
 * Enable on-chip temperature sensor by setting address 9 (**RX_TOP**), register 1 (**ts_en**) with value 1.
 
-* Wait a while ( suggested 100us to 1ms, Portapack code waits 1ms) for the sensor to stabilize and settle withing 5 to 1 ºC
+* Wait a while ( suggested 100us to 1ms, Portapack code waits 1ms) for the sensor to stabilize and settle within 5 to 1 ºC precision.
 
 * Trigger the ADC conversion by setting **RX_TOP** register 0 (**ts_adc_trigger**) with value 1
 
-* According to the max2837 datasheet, the ADC will acquire the temperature value in 2us time.
+* According to the max2837 datasheet, the ADC will acquire the temperature value in 2us time (but as we follow the definition of **ticks_for_temperature_sense_adc_conversion** we find a comment in Portapack's code stating a wait of 25 us -shrug-).
 
 * Get the temperature by reading address 7  (**TEMP_SENSE**)
 
 * Finally, turn off the ADC converter by setting address **RX_TOP**, register **ts_adc_trigger** with value 0
+
+## Data Logging
+The logging code can be found at `/firmware/application/temperature_logger.cpp`.
+
+There is an array **uint8_t samples** dimensioned for 128 temperature values. The sample_interval is set at 5 seconds between each read_sample().
+
+The m0 events dispatcher **handle_rtc_tick** located at `/fimrware/application/event_m0.cpp` taps periodically into the function second_tick(). When the number of seconds defined by **sample_interval** is reached, the temperature is measured and pushed into the **samples** array. 
+
+
 
