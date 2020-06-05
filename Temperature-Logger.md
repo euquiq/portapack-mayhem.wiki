@@ -63,7 +63,7 @@ The m0 events dispatcher **handle_rtc_tick** located at `/fimrware/application/e
 ## Temperature Graph
 The temperature graph widget is defined on `/firmware/application/apps/ui_debug.cpp`.
 
-According to our criteria, there are a couple of things wrong with the original Portapack code:
+According to our criteria, there are a couple of wrong things with the original Portapack code:
 
 * First, the temperature graph had the y axis going from 0ºC to 60ºC (which is not aligned with MAX2837 data).
 
