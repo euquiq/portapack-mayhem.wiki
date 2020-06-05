@@ -5,7 +5,7 @@ Our Portapack has a temperature logger, available at **DEBUG->Temperature**, tha
 
 MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
 
-But, on the other hand, the temperature precision on the MAX2837 is too coarse (about +/- 5ºC) to be really useful. This is why jboone, the Portapack creator, decided [this value was fo no real use](https://github.com/sharebrained/portapack-hackrf/issues/8), and thus the temperature widget further development / refinement and usage enhancement was dropped.
+But, on the other hand, the temperature precision on the MAX2837 is too coarse (about +/- 5ºC) to be really useful. This is why jboone, the Portapack creator, finally decided [this value had no real use](https://github.com/sharebrained/portapack-hackrf/issues/8), and thus the temperature widget further development / refinement and usage enhancement was dropped.
 
 ## MAX2837 Temperature Sensor
 
