@@ -4,7 +4,7 @@ Some subsystems inside the Portapack would benefit from some sort of temperature
 
 Such need gave birth to the Portapack temperature logger, accessible from **DEBUG->Temperature** menu options.
 
-This temperature data comes from the **MAX2837 On-Chip Digital Temperature Sensor**. MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
+Temperature data is provided by the **MAX2837 On-Chip Digital Temperature Sensor**. MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
 
 But, if you read the discussion about it on the earlier Github link, the temperature precision on the MAX2837 is too coarse (about +/- 5ºC) to be really useful. 
 
