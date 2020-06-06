@@ -17,7 +17,7 @@ This sensor can be activated and read through the SPI interface. By accessing th
 
 * `TA = +25ºC  -> 01111  (DEC 15)`
 * `TA = +85ºC  -> 11101  (DEC 29)`
-* `TA = -40ºC  -> 00001` (DEC 1)`
+* `TA = -40ºC  -> 00001  (DEC 1)`
 
 The above data is a particularly interesting output reference, since according to the datasheet, the operating temperature range for MAX2837 goes from -40ºC to +85ºC.
 
@@ -92,12 +92,17 @@ _**NOTE:** By watching those numbers, I would better use `return -35 + sensor_va
 
 ### Testing the Temperature graph
 
-As a first test, we eliminate the sensor_value conversion into ºC in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor. 
+As a first step, we bypassed the ºC conversion in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor. To our surprise **We observe it returns a value of 9, sometimes 8.** 
 
-**We observe it returns a value of 9, sometimes 8.** 
+Such value would correspond to a temperature of about 0 / 1 ºC, which is **not OK** (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC).
 
-Such value would correspond to a temperature of about 0 / 1 ºC, which is not real at all (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC).
+So what could be wrong ? We consider the following:
 
+* MAX2837 Datasheet may be wrong
+* We are not correctly interpreting the MAX2837 description for the On-Chip Digital Temperature Sensor
+* Portapack's code might have a bug
+
+After some code delving, we end believing that MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values.
 
 Our changes to the Temperature graph Widget
 
