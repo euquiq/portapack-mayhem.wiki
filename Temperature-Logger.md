@@ -13,13 +13,15 @@ This is why jboone, the Portapack creator, finally decided this value had no rea
 ## MAX2837 Temperature Sensor
 Monitoring MAX2837 temperature is important because it's **VCO** (Voltage Controlled Oscillator) is able to maintain lock only while inside +/- 40ºC variation from ambient temperature. 
 
+_**NOTE:** The MAX 2837 operating temperature range is -40ºC to +85ºC._
+
 This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**.
 
 * `TA = +25ºC  -> 01111  (DEC 15)`
 * `TA = +85ºC  -> 11101  (DEC 29)`
 * `TA = -40ºC  -> 00001  (DEC 1)`
 
-In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29 for a -40ºC to +85ºC (MAX 2837 operating) temperature range, which would put the **precision on about 4.33ºC per each value**. 
+In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29 for a -40ºC to +85ºC temperature range, which would put the **precision on about 4.33ºC per each value**. 
 
 _**NOTE:** As Jboone stated on the Gthub link provided above, this is definitely a **coarse precision** value._
 
