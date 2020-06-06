@@ -73,22 +73,17 @@ There is an array **uint8_t samples** dimensioned for 128 temperature values. Th
 The m0 events dispatcher **handle_rtc_tick** located at `/fimrware/application/event_m0.cpp` taps periodically into the function second_tick(). When the number of seconds defined by **sample_interval** is reached, the temperature is measured and pushed into the **samples** array. 
 
 ## Temperature Graphic
-
-_**Warning:** Here is when things get weird (for me at least)._
-
 The temperature graph widget is defined on `/firmware/application/apps/ui_debug.cpp`.
 
 It should graph the 128 temperature values, stored on the samples arrray. On the botton right side o te graph, it shows the most recent logged value.
 
-### Our analysis
+### Our first Analysis
 
-According to our criteria, there are a couple of wrong things with the original Portapack code:
+_**Warning:** Here is when things get weird (for me at least)._ The Temperature Widget **seems** to be wrong ("Spoiler": Later I learn it is ok):
 
 * First, the temperature graph had the y axis going from 0ºC to 60ºC (which at first glance is not aligned with MAX2837 temp data output, going from -40ºC to 85ºC).
 
 * Secondly, when plotting each temperature value, the original sensor value is processed through the following function: `return -45 + sensor_value * 5;` which seems a bit off, particularly when tested against the Ambient Reference sensor value of 15 (for 25ºC) according to the MAX2837 Datasheet. 
-
-_**NOTE:** By watching those numbers, I would better use `return -35 + sensor_value * 4;` as it hits the **correct result** for 25ºC._
 
 ### Testing the Temperature graph
 
@@ -98,18 +93,20 @@ With our Portapack on, in iddle mode, qe observe the sensor **returning a value 
 
 As a second test, we put our Portapack in transmit mode, loop-playing a random earlier captured radio sample for about 30 minutes. The exterior aluminium case is at about 31.4ºC. 
 
-Right after stopping the transmission, the sensor value is 10. We give it about 10 seconds and the value drops to 9.
+Right after stopping the transmission, the sensor value is 10. We give it about 10 seconds and the value drops to 9. But Portapacks aluminium case is still abour 31.4ºC.
 
+So, our observation indicates that MAX2832 temperature sensor is NOT giving out either the ambient temperature inside the Portapack, much less an on-chip temperature. 
+
+At first glance, this sensor value **might** be the relative temperature change (increase) between ambient temperature (Which goes up when Portapack is transmitting, as evidenced on the aluminium case external measurement) and the MAX2837 temperature itself.
+
+### Our second analysis
 
 So what could be wrong ? We consider the following:
 
 * MAX2837 Datasheet may be wrong
 * We are not correctly interpreting the MAX2837 description for the On-Chip Digital Temperature Sensor
-* Portapack's code might have a bug
+* Portapack's code might have a bug and reading are wrong
 
-After some code delving, we end believing that MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values.
+After some code delving, we end believing that MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values:
 
-Our changes to the Temperature graph Widget
-
-On the graph side, we changed the Y axis from 0C to 60C into **-40C to 80C** reflecting the real data range sampled from MAX2837. At plotting time, the y coordinate also had to be compensated upwards.
-
+The returned value is the temperature difference between ambient temperature and MAX2837 temperature. Which could only be positive. Which would be at most, 60ºC over ambient temperature (all considered). Which would satisfactorily explain why the Widget presents a chart ranging from 0ºC to 60ºC.
