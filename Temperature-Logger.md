@@ -23,7 +23,7 @@ This sensor can be activated and read through the SPI interface. By accessing th
 
 In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29 for a -40ºC to +85ºC temperature range, which would put the **precision on about 4.33ºC per each value**. 
 
-_**NOTE:** As Jboone stated on the Gthub link provided above, this is definitely a **coarse precision** value._
+_**NOTE:** As Jboone stated on the Github link provided above, this is definitely a **coarse precision** value._
 
 ### Temperature Reading
 This is accomplished on `/firmware/application/hw/max2837.cpp` with the following code:
