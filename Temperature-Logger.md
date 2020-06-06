@@ -2,7 +2,9 @@
 
 Some subsystems inside the Portapack would benefit from some sort of temperature compensation being added into the code, as discussed [in the original Portapack Github repository](https://github.com/sharebrained/portapack-hackrf/issues/8) with it's developer.
 
-Such need gave birth to the actual Portapack temperature logger, available at **DEBUG->Temperature**, thanks to the On-Chip Digital Temperature Sensor, built inside one of it's components: The MAX2837 IC.
+Such need gave birth to the Portapack temperature logger, accessible from **DEBUG->Temperature** menu options.
+
+This temperature data comes from the **MAX2837 On-Chip Digital Temperature Sensor**.
 
 MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
 
