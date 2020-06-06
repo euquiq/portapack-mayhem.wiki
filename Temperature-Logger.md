@@ -79,7 +79,7 @@ The temperature graph widget is defined on `/firmware/application/apps/ui_debug.
 
 It should graph the 128 temperature values, stored on the samples arrray. On the botton right side o te graph, it shows the most recent logged value.
 
-### Our first Analysis
+### First Analysis
 
 _**Warning:** Here is when things get weird (for me at least)._ The Temperature Widget **seems** to be wrong ("Spoiler": Later I learn it is ok):
 
@@ -87,33 +87,42 @@ _**Warning:** Here is when things get weird (for me at least)._ The Temperature 
 
 * Secondly, when plotting each temperature value, the original sensor value is processed through the following function: `return -45 + sensor_value * 5;` which seems a bit off, particularly when tested against the Ambient Reference sensor value of 15 (for 25ºC) according to the MAX2837 Datasheet. 
 
-### Testing the Temperature graph
+## Testing the Temperature graph
 
-For our tests, we bypass the ºC conversion functionality in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor.
+I bypassed the ºC conversion functionality in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor. My test room temperature is about 22ºC
 
-With our Portapack on, in iddle mode, the sensor **returns a value of 9** . If converted into ºC, such value should correspond to a temperature of about 0 / 1 ºC, which **seems to be wrong** (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC). 
+### First test
+Portapack is on, in iddle mode and the sensor **returns a value of 9** . If converted into ºC, such value should correspond to a temperature of about 0 / 1 ºC, which **seems to be wrong**. Portapack aluminium case is at about 26.7ºC. 
 
-As a second test, we put our Portapack in transmit mode, loop-playing a random earlier captured radio sample for about 30 minutes. The exterior aluminium case is at about 31.4ºC. 
+### Second test
+I placed my Portapack in transmit mode, loop-playing a random earlier captured radio sample for about 30 minutes. The exterior aluminium case is at about 31.4ºC. 
 
-Right after stopping the transmission, the sensor value is 10. We give it about 10 seconds and the value drops to 9. But Portapacks aluminium case is still abour 31.4ºC.
+Right after stopping the transmission, the sensor value is 10. We give it about 10 seconds and the value drops to 9. But Portapacks aluminium case is still about 31.4ºC.
 
-So, our observation indicates that MAX2832 temperature sensor is NOT giving out an absolute temp value; neither the ambient temperature inside the Portapack, nor an on-chip temperature. 
+### Third test
+I placed my Portapack outside, where it cooled down for about 30 minutes (Temperature outside is about 15ºC).
+
+Back inside, I powered it up and got a first sensor value of 7, which would correspond to -10ºC. Portapack's case temp was about 15ºC
+
+About a minute later the sensor value increased by one, returning 8, which should correspond to -5ºC. Portapack's case temp was about 20ºC
+
+### Second analysis
+
+My observation indicates that MAX2832 temperature sensor is NOT giving out an absolute temp value (It reflects neither the ambient temperature inside the Portapack, nor an on-chip temperature). 
 
 At first glance, this sensor value **might** be the relative temperature change (increase) between ambient temperature (Which goes up when Portapack is transmitting, as evidenced on the aluminium case external measurement) and the MAX2837 temperature itself.
 
-### Our second analysis
-
-So what could be wrong ? We consider the following:
+So what could be wrong ? Consider the following:
 
 * MAX2837 Datasheet may be wrong
-* We are not correctly interpreting the MAX2837 description for the On-Chip Digital Temperature Sensor
+* I am not correctly interpreting the MAX2837 description for the On-Chip Digital Temperature Sensor
 * Portapack's code might have a bug and reading are wrong
 
 After more code delving, a conclusion is reached: MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values.
 
 ## MAX2837 Temperature Sensor "redefined"
 
-The sensor returns the temperature difference between ambient temperature and MAX2837 temperature!
+Apparently, the sensor returns the temperature difference between ambient temperature and MAX2837 temperature!
 
 * Which could only be positive. 
 * Which would be **at most**, 60ºC over ambient temperature (all things considered).
