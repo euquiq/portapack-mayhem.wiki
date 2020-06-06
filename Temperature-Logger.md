@@ -19,9 +19,7 @@ This sensor can be activated and read through the SPI interface. By accessing th
 * `TA = +85ºC  -> 11101  (DEC 29)`
 * `TA = -40ºC  -> 00001  (DEC 1)`
 
-The above data is a particularly interesting output reference, since according to the datasheet, the operating temperature range for MAX2837 goes from -40ºC to +85ºC.
-
-In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29, for a -40ºC to +85ºC temperature range, which would put the **precision on about 4.33ºC per each value**. 
+In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29 for a -40ºC to +85ºC (MAX 2837 operating) temperature range, which would put the **precision on about 4.33ºC per each value**. 
 
 _**NOTE:** As Jboone stated on the Gthub link provided above, this is definitely a **coarse precision** value._
 
