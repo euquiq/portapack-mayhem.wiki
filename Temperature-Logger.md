@@ -15,7 +15,9 @@ Monitoring MAX2837 temperature is important because it's **VCO** (Voltage Contro
 
 _**NOTE:** The MAX 2837 operating temperature range goes from -40ºC to +85ºC._
 
-This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**. The datasheet provides the following reference values:
+This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**.
+
+The datasheet provides the following reference values:
 
 * `TA = +25ºC  -> 01111  (DEC 15)`
 * `TA = +85ºC  -> 11101  (DEC 29)`
