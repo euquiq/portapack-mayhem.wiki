@@ -1,11 +1,8 @@
-# MAX2837 Transceiver
-Monitoring MAX2837 temperature is important because **VCO** (Voltage Controlled Oscillator) will maintain lock only while inside +/- 40ºC variation from ambient temperature. 
-
-## Brief History about the Temperature Logger
+# Brief History about the Temperature Logger
 
 Some subsystems inside the Portapack would benefit from some sort of temperature compensation being added into the code, as discussed [in the original Portapack Github repository](https://github.com/sharebrained/portapack-hackrf/issues/8) with it's developer.
 
-Such need gave birth to the actual Portapack temperature logger, available at **DEBUG->Temperature**, thanks to the On-Chip Digital Temperature Sensor, built inside the MAX2837.
+Such need gave birth to the actual Portapack temperature logger, available at **DEBUG->Temperature**, thanks to the On-Chip Digital Temperature Sensor, built inside one of it's components: The MAX2837 IC.
 
 MAX2837 Datasheet can be [found here](https://datasheets.maximintegrated.com/en/ds/MAX2837.pdf).
 
@@ -14,6 +11,7 @@ But, if you read the discussion about it on the earlier Github link, the tempera
 This is why jboone, the Portapack creator, finally decided this value had no real use and thus the temperature widget further development / refinement and usage enhancement was dropped.
 
 ## MAX2837 Temperature Sensor
+Monitoring MAX2837 temperature is important because it's **VCO** (Voltage Controlled Oscillator) is able to maintain lock only while inside +/- 40ºC variation from ambient temperature. 
 
 This sensor can be activated and read through the SPI interface. By accessing the **TEMP_SENSE** register we can read the ADC output with a precision of **5 bits**.
 
@@ -23,7 +21,11 @@ This sensor can be activated and read through the SPI interface. By accessing th
 
 The above data is a particularly interesting output reference, since according to the datasheet, the operating temperature range for MAX2837 goes from -40ºC to +85ºC.
 
-### Temp reading
+In short, the temp sensor inside MAX2837 returns a decimal number between 1 and 29, for a -40ºC to +85ºC temperature range, which would put the **precision on about 4.33ºC per each value**. 
+
+_**NOTE:** As Jboone stated on the Gthub link provided above, this is definitely a **coarse precision** value._
+
+### Temperature Reading
 This is accomplished on `/firmware/application/hw/max2837.cpp` with the following code:
 
 ```
@@ -64,32 +66,40 @@ The above code follows the max2837 datasheet's **Temperature Sensor Readout Thro
 * Finally, turn off the ADC converter by setting address **RX_TOP**, register **ts_adc_trigger** with value 0
 
 ## Temperature Logging
-The logging code can be found at `/firmware/application/temperature_logger.cpp`.
+The logging code functions can be found at `/firmware/application/temperature_logger.cpp`.
 
 There is an array **uint8_t samples** dimensioned for 128 temperature values. The sample_interval is set at 5 seconds between each read_sample().
 
 The m0 events dispatcher **handle_rtc_tick** located at `/fimrware/application/event_m0.cpp` taps periodically into the function second_tick(). When the number of seconds defined by **sample_interval** is reached, the temperature is measured and pushed into the **samples** array. 
 
-## Temperature Graph
+## Temperature Graphic
 
-**Warning:** Here is when things get weird (for me at least).
+_**Warning:** Here is when things get weird (for me at least)._
 
 The temperature graph widget is defined on `/firmware/application/apps/ui_debug.cpp`.
 
+It should graph the 128 temperature values, stored on the samples arrray. On the botton right side o te graph, it shows the most recent logged value.
+
+### Our analysis
+
 According to our criteria, there are a couple of wrong things with the original Portapack code:
 
-* First, the temperature graph had the y axis going from 0ºC to 60ºC (which at first glance is not aligned with MAX2837 data).
+* First, the temperature graph had the y axis going from 0ºC to 60ºC (which at first glance is not aligned with MAX2837 temp data output, going from -40ºC to 85ºC).
 
-* Secondly, when plotting each temperature value, the original sensor value was processed through the following function: `return -45 + sensor_value * 5;` which seems a bit off, since sensor_value is 5 bits long, returning a decimal number from 1 to 29, being a particularly interesting spot for reference the value 15 (for 25ºC as a "standard" Ambient Temperature). 
+* Secondly, when plotting each temperature value, the original sensor value is processed through the following function: `return -45 + sensor_value * 5;` which seems a bit off, particularly when tested against the Ambient Reference sensor value of 15 (for 25ºC) according to the MAX2837 Datasheet. 
 
-**NOTE:** By watching those numbers, I would better use `return -35 + sensor_value * 4;` as it hits the correct result for 25ºC.
+_**NOTE:** By watching those numbers, I would better use `return -35 + sensor_value * 4;` as it hits the **correct result** for 25ºC._
 
-### Temperature graph considerations
+### Testing the Temperature graph
 
-As first test, we eliminate the sensor_value conversion into ºC and watch the raw decimal value being returned by the MAX2837 On-Chip Digital Temperature Sensor.
+As a first test, we eliminate the sensor_value conversion into ºC in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor. 
 
-When contrasting the Datasheet info which d +25ºC returning 01111 (Decimal value 15, as the best "centered" reference value),
+**We observe it returns a value of 9, sometimes 8.** 
+
+Such value would correspond to a temperature of about 0 / 1 ºC, which is not real at all (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC).
+
+
+Our changes to the Temperature graph Widget
 
 On the graph side, we changed the Y axis from 0C to 60C into **-40C to 80C** reflecting the real data range sampled from MAX2837. At plotting time, the y coordinate also had to be compensated upwards.
-
 
