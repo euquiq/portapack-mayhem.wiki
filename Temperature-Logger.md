@@ -109,6 +109,6 @@ So what could be wrong ? We consider the following:
 * We are not correctly interpreting the MAX2837 description for the On-Chip Digital Temperature Sensor
 * Portapack's code might have a bug and reading are wrong
 
-After some code delving, we end believing that MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values:
+After more code delving, we end believing that MAX2837 documentation is failing to correctly explain the On-Chip Digital Temperature Sensor values:
 
 The returned value is the temperature difference between ambient temperature and MAX2837 temperature. Which could only be positive. Which would be at most, 60ºC over ambient temperature (all considered). Which would satisfactorily explain why the Widget presents a chart ranging from 0ºC to 60ºC.
