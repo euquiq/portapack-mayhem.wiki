@@ -92,9 +92,14 @@ _**NOTE:** By watching those numbers, I would better use `return -35 + sensor_va
 
 ### Testing the Temperature graph
 
-As a first step, we bypassed the ºC conversion in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor. To our surprise **We observe it returns a value of 9, sometimes 8.** 
+For our tests, we bypass the ºC conversion functionality in order to watch the **raw decimal value** being returned by the MAX2837 On-Chip Digital Temperature Sensor.
 
-Such value would correspond to a temperature of about 0 / 1 ºC, which is **not OK** (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC).
+With our Portapack on, in iddle mode, qe observe the sensor **returning a value of 9** . If converted into ºC, such value should correspond to a temperature of about 0 / 1 ºC, which is **not OK** (test room temperature is about 20ºC, and Portapack aluminium case is at about 26.7ºC). 
+
+As a second test, we put our Portapack in transmit mode, loop-playing a random earlier captured radio sample for about 30 minutes. The exterior aluminium case is at about 31.4ºC. 
+
+Right after stopping the transmission, the sensor value is 10. We give it about 10 seconds and the value drops to 9.
+
 
 So what could be wrong ? We consider the following:
 
