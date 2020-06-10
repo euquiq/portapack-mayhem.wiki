@@ -123,3 +123,11 @@ After more code delving, a conclusion is reached: MAX2837 documentation is faili
 ## MAX2837 Temperature Sensor "redefined"
 
 Apparently, the sensor returns the temperature difference between ambient temperature and MAX2837 temperature!
+
+In any case, the current temperature sensor app is not coping with temperatures below 0ºC. As I could check by placing my Portapack outside, it can actually return negative temperature values.
+
+I did some testing, expanding the temperature sensor graph in order to accomodate the entire -45ºC to 80ºC range that -at least according the Datasheet- the on-chip sensor can return. 
+
+
+
+**TODO:** This is something to evaluate if it is better to incorporate this new temperature app into the repository.
