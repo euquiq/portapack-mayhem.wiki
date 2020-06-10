@@ -1,0 +1,18 @@
+# Button Grid View
+
+The **BtnGridView** class in charge of generating and processing each buttons based menu is Located at `/firmware/application/ui/ui_btngrid.cpp`. It expects a list of menu_items. As a reference, each Menu item defined as:
+
+```
+struct GridItem {
+	std::string text;
+	ui::Color color;
+	const Bitmap* bitmap;
+	std::function<void(void)> on_select;
+};```
+
+You can also set: 
+
+* The number of columns used on the grid with `set_max_rows( int rows)`.
+* A default highlighted button with set_highlighted(int_32_t new_value).
+
+The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
