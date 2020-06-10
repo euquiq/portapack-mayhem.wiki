@@ -11,11 +11,13 @@ struct GridItem {
 };
 ```
 
-You can also set: 
+The BtnGridView Class also exposes: 
 
-* The number of columns used on the grid with `set_max_rows(int rows)` (default: 3).
-* A default highlighted button with `set_highlighted(int_32_t new_value)`.
+* The number of columns used on the grid with `set_max_rows(int rows)` (default: 3)
+* A default highlighted button with `set_highlighted(int_32_t new_value)`
+* Returns the number of rows you set with above `int rows();`
+* Can clear the whole list with `void clear();`
 
-The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
+**NOTE:** The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
 
 ## Inside ui_btngrid
