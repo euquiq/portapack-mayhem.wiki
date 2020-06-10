@@ -1,6 +1,6 @@
 # Button Grid View
 
-The **BtnGridView** class in charge of generating and processing each buttons based menu is Located at `/firmware/application/ui/ui_btngrid.cpp`. It expects a list of menu_items. As a reference, each Menu item defined as:
+The **BtnGridView** class in charge of generating and processing the **buttons based menu** is Located at `/firmware/application/ui/ui_btngrid.cpp`. It expects a list of menu_items. As a reference, each Menu item defined as:
 
 ```
 struct GridItem {
