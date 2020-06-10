@@ -8,7 +8,8 @@ struct GridItem {
 	ui::Color color;
 	const Bitmap* bitmap;
 	std::function<void(void)> on_select;
-};```
+};
+```
 
 You can also set: 
 
