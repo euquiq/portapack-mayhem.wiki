@@ -18,6 +18,9 @@ The BtnGridView Class also exposes:
 * Returns the number of rows you set with above `int rows();`
 * Can clear the whole list with `void clear();`
 
-**NOTE:** The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
+### Considerations
+* The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
+
+* The button grid can paginate: In case there are more buttons than the space available, it will show pagination arrows at a the bottom of the screen. 
 
 ## Inside ui_btngrid
