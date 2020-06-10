@@ -13,7 +13,7 @@ struct GridItem {
 
 You can also set: 
 
-* The number of columns used on the grid with `set_max_rows(int rows)`.
+* The number of columns used on the grid with `set_max_rows(int rows)` (default: 3).
 * A default highlighted button with `set_highlighted(int_32_t new_value)`.
 
 The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
