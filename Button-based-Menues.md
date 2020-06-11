@@ -25,3 +25,5 @@ The BtnGridView Class exposes:
 * The button grid can paginate: It will show pagination arrows at a the bottom of the screen, if there are more buttons than the space available. 
 
 ## Inside ui_btngrid
+
+menu_items 
