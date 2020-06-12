@@ -39,5 +39,10 @@ The BtnGridView Class exposes:
 
 ## Inside ui_btngrid
 
-Each button is instanced from NewButton (object defined in **ui_widget.cpp**)
+Each menu button is instanced from **NewButton** object (defined in **ui_widget.cpp**).
+
+Input Widgets (and NewButton) can be navigated through either **cursor keys**, **wheel jog**, and **touch events**.
+
+
+
 
