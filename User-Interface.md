@@ -39,5 +39,5 @@ The BtnGridView Class exposes:
 
 ## Inside ui_btngrid
 
-Each button is a NewButton (object defined in **ui_widget.cpp**)
+Each button is instanced from NewButton (object defined in **ui_widget.cpp**)
 
