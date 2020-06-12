@@ -1,13 +1,16 @@
 # Menues and Widgets
 
+### Widgets
+The widgets used in the UI, as **buttons, texts, checkboxes, input fields**, etc. are to be found at `/firmware/common/ui_widget.cpp`
+
+### Menues
 **MOST menues** (excluding the OPTIONS and DEBUG menues, which are actually apps) and **pop-up boxes** (yes/no, yes/cancel, ok) are defined in `/firmware/application/ui_navigation.cpp`
 
 The **Options menu** is actually an "app" defined at `/firmware/application/apps/ui_settings.cpp`
 
 The **Debug menu** is defined at `/firmware/application/apps/ui_debug.cpp`
 
-The widgets used in the UI, as **buttons, texts, checkboxes, input fields**, etc. are to be found at `/firmware/common/ui_widget.cpp`
-
+You can readily inspect the creation of each menu through the add_items() function, setting number of columns, etc. You will learn that menus are created as an instancing of BtGridView class.
 
 On a side-note, I found a **touchscreen sensitivity threshold** parameter, which also may be of serious use, in the event of a low quality chinese touchscreen... see inside `/firmware/application/touch.hpp`  Line 215.
 
@@ -32,12 +35,9 @@ The BtnGridView Class exposes:
 * Returns the number of rows you set with above `int rows();`
 * Can clear the whole list with `void clear();`
 
-### Considerations
-* The main navigation menues are created in `/firmware/application/ui_navigation.cpp` where you can readily see the instancing of BtGridView class (in .hpp) and the creation of each menu through the add_items() function, setting number of columns, etc. 
-
-* The button grid can paginate: It will show pagination arrows at a the bottom of the screen, if there are more buttons than the space available. 
+**INTERESTING NOTE**: The button grid can paginate: It will show pagination arrows at a the bottom of the screen, if there are more buttons than the space available. 
 
 ## Inside ui_btngrid
 
-menu_items 
+Each button is a NewButton (object defined in **ui_widget.cpp**)
 
